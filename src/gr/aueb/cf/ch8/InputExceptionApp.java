@@ -15,7 +15,7 @@ public class InputExceptionApp {
 
         System.out.println("Εισάγετε έναν ακέραιο αριθμό:");
 
-        if (!sc.hasNextInt()) {     // state check στον Scanner
+        if (!sc.hasNextInt()) {     // state check
             System.out.println("Σφάλμα: Η είσοδος δεν είναι έγκυρος ακέραιος αριθμός.");
             return; // Τερματίζουμε το πρόγραμμα αν η είσοδος δεν είναι έγκυρη
         }
