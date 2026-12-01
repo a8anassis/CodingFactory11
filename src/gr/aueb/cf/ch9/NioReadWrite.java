@@ -51,6 +51,9 @@ public class NioReadWrite {
              var targetStream = Files.newOutputStream(target)) {
 
             sourceStream.transferTo(targetStream);  // efficient, streaming in chunks
+        } catch (IOException e) {
+            System.err.println("An error occurred while copying the file: " + e.getMessage());
+            throw e;
         }
     }
 
