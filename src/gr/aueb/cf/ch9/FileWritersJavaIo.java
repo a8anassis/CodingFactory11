@@ -8,10 +8,13 @@ import java.nio.charset.StandardCharsets;
  */
 public class FileWritersJavaIo {
 
-    private static Object fw;
-
     public static void main(String[] args) {
+        File file = new File("C:/tmp/file.txt");
 
+        fileWriter(file);
+        bufferedWriter(file);
+        printWriter(file);
+        printStream(file);
     }
 
     public static void fileWriter(File file) {
