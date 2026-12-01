@@ -13,8 +13,8 @@ public class NioReadWrite {
 
     public static void main(String[] args) {
         Path fd = Path.of("C:/tmp/file.txt");
-        Path source = Path.of("C:/tmp/aueb.png");
-        Path target = Path.of("C:/tmp/aueb_copy.png");
+        Path source = Path.of("C:/tmp/aueb.jpg");
+        Path target = Path.of("C:/tmp/aueb_copy.jpg");
 
         try {
             textWriter(fd);
