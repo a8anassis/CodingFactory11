@@ -31,7 +31,7 @@ public class FileWritersJavaIo {
     }
 
     public static void printWriter(File file) {
-        try (PrintWriter pw = new PrintWriter(file, StandardCharsets.UTF_8)) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(file, StandardCharsets.UTF_8, true))) {
             pw.printf("Hello World!");
             pw.flush();
         } catch (IOException e) {
