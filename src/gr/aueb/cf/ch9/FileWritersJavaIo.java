@@ -8,6 +8,8 @@ import java.nio.charset.StandardCharsets;
  */
 public class FileWritersJavaIo {
 
+    private static Object fw;
+
     public static void main(String[] args) {
 
     }
