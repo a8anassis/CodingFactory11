@@ -14,10 +14,17 @@ import java.util.Scanner;
 public class FileReadersJavaIo {
 
     public static void main(String[] args) {
+        File file = new File("C:/tmp/file.txt");
 
+        try {
+            fileReader(file);
+            bufferedReader(file);
+        } catch (IOException e) {
+            System.out.println("Κάποιο λάθος συνέβη");
+        }
     }
 
-    public static void fileReader(File file) {
+    public static void fileReader(File file) throws IOException {
         try (FileReader fr = new FileReader(file, StandardCharsets.UTF_8)) {
             int ord = 0;
 
@@ -26,10 +33,11 @@ public class FileReadersJavaIo {
             }
         } catch (IOException e) {
             System.err.println("An error occurred while reading the file: " + e.getMessage());
+            throw e;
         }
     }
 
-    public static void bufferedReader(File file) {
+    public static void bufferedReader(File file) throws  IOException {
         try (BufferedReader br = new BufferedReader(new FileReader(file, StandardCharsets.UTF_8))) {
             String line;
 
@@ -38,6 +46,7 @@ public class FileReadersJavaIo {
             }
         } catch (IOException e) {
             System.err.println("An error occurred while reading the file: " + e.getMessage());
+            throw e;
         }
     }
 
