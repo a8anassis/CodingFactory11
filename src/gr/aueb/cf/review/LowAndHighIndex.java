@@ -13,7 +13,7 @@ public class LowAndHighIndex {
 
         int[] lowAndHighIndex = getLowAndHighIndex(arr, key);
 
-        System.out.printf("Low index: %d, High index: %d\n", lowAndHighIndex[0], lowAndHighIndex[1]);
+        System.out.printf("Low index: %d, High index: %d\n", (lowAndHighIndex[0] + 1), (lowAndHighIndex[1] + 1));
     }
 
     public static int[] getLowAndHighIndex(int[] arr, int key) {
