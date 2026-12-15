@@ -41,5 +41,4 @@ public class FrogJumps {
     public static int getFrogJumps(int start, int end, int jump) {
         return (int) Math.ceil((double) (end - start) / jump);
     }
-
 }
