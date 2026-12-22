@@ -107,7 +107,7 @@ public class Account {
             if (amount <= 0) {
                 throw new Exception("The amount must be positive.");
             }
-            if (!this.taxNumber.equals(taxNumber)) {
+            if (!isTaxNumberValid(taxNumber)) {
                 throw new Exception("Tax number mismatch.");
             }
             if (balance < amount) {
