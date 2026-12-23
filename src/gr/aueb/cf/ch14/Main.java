@@ -22,14 +22,21 @@ public class Main {
 //        System.out.println("p2: " + p2.getX() + ", " + ((Point2D) p2).getY());
 //        System.out.println("p3: " + p3.getX() + ", " + ((Point2D) p3).getY() + ", " + ((Point3D) p3).getZ());
 
-        System.out.println(p1);
-        System.out.println(p2);
-        System.out.println(p3);
+//        System.out.println(p1);
+//        System.out.println(p2);
+//        System.out.println(p3);
+
+        doPrint(p1);
+        doPrint(p2);
+        doPrint(p3);
     }
 
     public static void doMovePlusOne(Point point) {
         point.movePlusOne();
     }
 
+    public static void doPrint(Point point) {
+        System.out.println(point.toString());
+    }
 
 }
