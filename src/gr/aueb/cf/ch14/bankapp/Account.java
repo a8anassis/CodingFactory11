@@ -77,16 +77,16 @@ public class Account {
      * If the amount is negative, an exception is thrown.
      *
      * @param amount        the amount to deposit.
-     * @throws Exception    if the amount is negative.
+     * @throws NegativeAmountException    if the amount is negative.
      */
-    public void deposit(double amount) throws Exception {
+    public void deposit(double amount) throws NegativeAmountException {
         try {
             if (amount <= 0) {
-                throw new Exception("The amount must be positive.");
+                throw new NegativeAmountException("The amount must be positive.");
             }
             balance += amount;
             // audit trail: who, when, what, balance
-        } catch (Exception e) {
+        } catch (NegativeAmountException e) {
             System.err.printf("Negative amount=%f is not allowed. %s", amount, e.getMessage());
             throw e;
         }
@@ -98,22 +98,25 @@ public class Account {
      *
      * @param amount        the amount to withdraw.
      * @param taxNumber     the tax number for verification.
-     * @throws Exception    if the amount is negative, the tax number does not match, or there are insufficient balance.
+     * @throws NegativeAmountException    if the amount is negative.
+     * @throws TaxNumberNotValidException if the tax number does not match.
+     * @throws InsufficientBalanceException if there are insufficient balance.
      */
-    public void withdraw(double amount, String taxNumber) throws Exception {
+    public void withdraw(double amount, String taxNumber)
+            throws NegativeAmountException, TaxNumberNotValidException, InsufficientBalanceException {
         try {
             if (amount <= 0) {
-                throw new Exception("The amount must be positive.");
+                throw new NegativeAmountException("The amount must be positive.");
             }
             if (!isTaxNumberValid(taxNumber)) {
-                throw new Exception("Tax number mismatch.");
+                throw new TaxNumberNotValidException("Tax number mismatch.");
             }
             if (balance < amount) {
-                throw new Exception("Insufficient balance.");
+                throw new InsufficientBalanceException("Insufficient balance.");
             }
             balance -= amount;
             // audit trail: who, when, what, balance
-        } catch (Exception e) {
+        } catch (NegativeAmountException | TaxNumberNotValidException | InsufficientBalanceException e) {
             System.err.printf("Withdrawal of amount=%f failed. %s\n", amount, e.getMessage());
             throw e;
         }
