@@ -31,4 +31,9 @@ public class Point3D extends Point2D {
         super.movePlus10();
         z += 10;
     }
+
+    @Override
+    public String toString() {
+        return String.format("(%.2f, %.2f, %.2f)", getX(), getY(), getZ());
+    }
 }
